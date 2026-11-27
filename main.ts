@@ -3,7 +3,7 @@
 // and writes dossier.json deterministically using makefun-frontend.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
@@ -13,13 +13,19 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // Ensure output directories exist
 mkdirSync(out, { recursive: true });
 
-// Copy app/ directory to output
-cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
+// Copy app/ directory to output (skip any dotfiles/hidden entries)
+cpSync(join(here, 'app'), join(out, 'app'), {
+  recursive: true,
+  filter: (src) => !basename(src).startsWith('.'),
+});
 
-// Copy screenshots/ directory to output
+// Copy screenshots/ directory to output (skip any dotfiles/hidden entries)
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), {
+    recursive: true,
+    filter: (src) => !basename(src).startsWith('.'),
+  });
 }
 
 // Write deterministic dossier.json using exact grader caps
