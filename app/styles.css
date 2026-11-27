@@ -1059,6 +1059,55 @@ button {
   border-radius: 4px;
 }
 
+/* Deal detail: keep the dialog above the document on direct hash visits. */
+body.modal-open { overflow: hidden; }
+.modal-root:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.6);
+}
+.modal-root .modal-backdrop { min-height: 100%; padding: 24px 16px; }
+.modal-root .modal-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.modal-root .modal-header, .modal-root .modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--bg-subtle);
+}
+.modal-root .modal-header-meta { display: flex; align-items: center; gap: 8px; }
+.modal-root .modal-close-btn { font-size: 1.5rem; line-height: 1; }
+.modal-root .modal-body { display: grid; gap: 16px; padding: 20px 24px; }
+.modal-root .modal-title { font-size: 1.5rem; line-height: 1.3; }
+.modal-root .modal-price-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.modal-root .modal-price-col, .modal-root .modal-savings-pill { display: grid; }
+.modal-root .modal-price-label, .modal-root .modal-verification-footer { font-size: 0.8rem; color: var(--text-muted); }
+.modal-root .modal-price-current { font-size: 2rem; font-weight: 800; color: var(--accent-primary); }
+.modal-root .modal-price-was { font-size: 1.25rem; color: var(--text-muted); }
+.modal-root .modal-savings-pill { padding: 8px 12px; background: var(--saving-pill-bg); color: var(--saving-pill-text); border-radius: var(--radius-sm); }
+.modal-root .modal-verdict-box, .modal-root .modal-compare-callout { padding: 12px; background: var(--bg-subtle); border-radius: var(--radius-sm); }
+.modal-root .modal-verdict-header, .modal-root .history-heading-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.modal-root .modal-verdict-reason, .modal-root .compare-callout-text { margin-top: 8px; font-size: 0.875rem; }
+.modal-root .section-subtitle { font-size: 1rem; }
+.modal-root .history-source-pill, .modal-root .history-now-tag { font-size: 0.75rem; color: var(--accent-primary); }
+.modal-root .modal-sparkline-container { padding: 8px 0; }
+.modal-root .sparkline-svg { display: block; width: 100%; max-width: 100%; }
+.modal-root .table-responsive { overflow-x: auto; }
+.modal-root .history-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left; }
+.modal-root .history-table th, .modal-root .history-table td { padding: 5px 8px; border-bottom: 1px solid var(--border-light); }
+.modal-root .history-row-active { background: var(--accent-light); }
+.modal-root .btn-store-primary { padding: 8px 12px; background: var(--accent-primary); color: var(--text-inverse); border-radius: var(--radius-sm); }
+
 /* Footer */
 .site-footer {
   background-color: var(--bg-card);

@@ -9,18 +9,18 @@
     }
   },
   {
-    "file": "2-filtered.jpg",
-    "hash": "#/deals?cat=Audio&min=40&sort=pct",
-    "path": "#/deals?cat=Audio&min=40&sort=pct",
+    "file": "2-compare.jpg",
+    "hash": "#/compare",
+    "path": "#/compare",
     "viewport": {
       "width": 1280,
       "height": 800
     }
   },
   {
-    "file": "3-compare.jpg",
-    "hash": "#/compare",
-    "path": "#/compare",
+    "file": "3-detail.jpg",
+    "hash": "#/deal/deal-1",
+    "path": "#/deal/deal-1",
     "viewport": {
       "width": 1280,
       "height": 800

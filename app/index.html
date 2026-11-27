@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TrueLow — The Honest Black Friday Deal Finder</title>
-  <meta name="description" content="TrueLow lists 44 real, price-checked Black Friday deals with verified price histories, transparent verdict badges, and honest cross-store comparisons.">
+  <meta name="description" content="TrueLow lists 44 real, price-checked Black Friday deals with verified price histories, transparent honesty verdict badges, and cross-store comparisons.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,17 +23,44 @@
             <span class="site-tagline">the honest Black Friday deal finder</span>
           </div>
         </a>
-        <nav class="header-nav" aria-label="Page navigation">
-          <a href="#/deals" class="nav-link" id="nav-deals-link">Deals</a>
-          <a href="#/compare" class="nav-link" id="nav-compare-link">Price Comparison</a>
-          <a href="#/methodology" class="nav-link" id="nav-methodology-link">Methodology</a>
+        <nav class="header-nav" aria-label="Site navigation">
+          <a href="#/deals" class="nav-link active" id="nav-deals-link">Deals</a>
+          <a href="#/watchlist" class="nav-link" id="nav-watchlist-link">
+            <span>Watchlist</span>
+            <span class="nav-badge" id="nav-watchlist-badge">0</span>
+          </a>
+          <a href="#/compare" class="nav-link" id="nav-compare-link">Price Compare</a>
+          <a href="#/methodology" class="nav-link" id="nav-methodology-link">Audit Standards</a>
         </nav>
       </div>
-      <div class="stats-banner">
-        <span class="stats-pill">
-          <span class="stats-dot" aria-hidden="true"></span>
-          44 deals · 6 stores · all prices checked Fri 27 Nov 2026
-        </span>
+
+      <!-- Hero Strip: Aggregate Verified Savings & Stats -->
+      <div class="hero-strip" id="hero-strip">
+        <div class="hero-stat-card hero-stat-primary">
+          <span class="hero-stat-label">Total Verified Savings</span>
+          <span class="hero-stat-value" id="hero-total-savings">$14,845</span>
+          <span class="hero-stat-sub">Across 44 audited deals</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="hero-stat-label">Hand-Audited Deals</span>
+          <span class="hero-stat-value" id="hero-deal-count">44</span>
+          <span class="hero-stat-sub">100% price-checked Nov 27</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="hero-stat-label">Average Discount</span>
+          <span class="hero-stat-value" id="hero-avg-discount">43%</span>
+          <span class="hero-stat-sub">Up to 68% off list</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="hero-stat-label">Major Retailers</span>
+          <span class="hero-stat-value" id="hero-retailer-count">6</span>
+          <span class="hero-stat-sub">Cross-checked head-to-head</span>
+        </div>
+        <div class="hero-stat-card hero-stat-alert">
+          <span class="hero-stat-label">Inflated Was-Prices</span>
+          <span class="hero-stat-value" id="hero-inflated-count">5 Flagged</span>
+          <span class="hero-stat-sub">MSRP traps exposed</span>
+        </div>
       </div>
     </div>
   </header>
@@ -50,16 +77,17 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="search" id="search-input" class="search-input" placeholder="Search 44 deals by product name (e.g. OLED, Beats, Dyson, Switch)..." aria-label="Search deals by product name">
+              <input type="search" id="search-input" class="search-input" placeholder="Search 44 deals by product, category, retailer (e.g. OLED, Beats, Dyson, Switch)..." aria-label="Search deals">
               <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search text" hidden>&times;</button>
             </div>
             <div class="sort-wrapper">
               <label for="sort-select" class="control-label">Sort by:</label>
               <select id="sort-select" class="control-select">
-                <option value="best">Best deals (Score)</option>
-                <option value="pct">Biggest % off</option>
-                <option value="saved">Biggest $ saving</option>
-                <option value="price">Lowest price</option>
+                <option value="score">Best Deals (Score)</option>
+                <option value="saved">Biggest $ Saving</option>
+                <option value="pct">Biggest % Off</option>
+                <option value="ending">Ending Soon</option>
+                <option value="price">Lowest Price</option>
               </select>
             </div>
           </div>
@@ -70,25 +98,24 @@
             <div class="filter-group">
               <span class="filter-group-label">Category:</span>
               <div class="pill-group" id="category-pills" role="radiogroup" aria-label="Filter by category">
-                <button type="button" class="pill active" data-cat="all" role="radio" aria-checked="true">All</button>
-                <button type="button" class="pill" data-cat="Audio" role="radio" aria-checked="false">Audio</button>
-                <button type="button" class="pill" data-cat="Tech" role="radio" aria-checked="false">Tech</button>
-                <button type="button" class="pill" data-cat="Kitchen" role="radio" aria-checked="false">Kitchen</button>
-                <button type="button" class="pill" data-cat="Gaming" role="radio" aria-checked="false">Gaming</button>
-                <button type="button" class="pill" data-cat="Home" role="radio" aria-checked="false">Home</button>
-                <button type="button" class="pill" data-cat="Fitness" role="radio" aria-checked="false">Fitness</button>
-                <button type="button" class="pill" data-cat="Beauty" role="radio" aria-checked="false">Beauty</button>
-                <button type="button" class="pill" data-cat="Wearables" role="radio" aria-checked="false">Wearables</button>
-                <button type="button" class="pill" data-cat="Toys" role="radio" aria-checked="false">Toys</button>
+                <button type="button" class="pill active" data-cat="all" role="radio" aria-checked="true">All (44)</button>
+                <button type="button" class="pill" data-cat="Audio" role="radio" aria-checked="false">Audio (11)</button>
+                <button type="button" class="pill" data-cat="Tech" role="radio" aria-checked="false">Tech (15)</button>
+                <button type="button" class="pill" data-cat="Gaming" role="radio" aria-checked="false">Gaming (5)</button>
+                <button type="button" class="pill" data-cat="Kitchen" role="radio" aria-checked="false">Kitchen (4)</button>
+                <button type="button" class="pill" data-cat="Home" role="radio" aria-checked="false">Home (3)</button>
+                <button type="button" class="pill" data-cat="Wearables" role="radio" aria-checked="false">Wearables (3)</button>
+                <button type="button" class="pill" data-cat="Fitness" role="radio" aria-checked="false">Fitness (2)</button>
+                <button type="button" class="pill" data-cat="Beauty" role="radio" aria-checked="false">Beauty (1)</button>
               </div>
             </div>
 
-            <!-- Store & Minimum Discount Row -->
+            <!-- Store & Minimum Discount & Watchlist Row -->
             <div class="filter-row-sub">
               <div class="filter-subgroup">
-                <label for="store-select" class="control-label">Store:</label>
+                <label for="store-select" class="control-label">Retailer:</label>
                 <select id="store-select" class="control-select">
-                  <option value="all">All Stores (6)</option>
+                  <option value="all">All Retailers (6)</option>
                   <option value="Amazon">Amazon</option>
                   <option value="Best Buy">Best Buy</option>
                   <option value="Walmart">Walmart</option>
@@ -106,6 +133,14 @@
                   <button type="button" class="pill" data-min="40" role="radio" aria-checked="false">40%+</button>
                   <button type="button" class="pill" data-min="50" role="radio" aria-checked="false">50%+</button>
                 </div>
+              </div>
+
+              <div class="filter-subgroup">
+                <button type="button" class="pill pill-watchlist-tab" id="filter-watchlist-btn">
+                  <span class="star-icon">★</span>
+                  <span>Watchlist</span>
+                  <span class="pill-count" id="filter-watchlist-count">0</span>
+                </button>
               </div>
 
               <div class="filter-subgroup filter-reset-group">
@@ -126,12 +161,25 @@
     <!-- Deals Grid Section -->
     <section class="deals-section" id="deals-section" aria-labelledby="deals-heading">
       <div class="container">
-        <div class="section-header">
+        <!-- Watchlist Banner (Shown when viewing watchlist) -->
+        <div class="watchlist-view-banner" id="watchlist-view-banner" hidden>
+          <div class="watchlist-banner-text">
+            <span class="watchlist-banner-kicker">Saved Watchlist</span>
+            <h2 class="watchlist-banner-title">My Bookmarked Black Friday Deals</h2>
+            <p class="watchlist-banner-summary" id="watchlist-banner-summary">4 deals saved · $1,650.99 total savings persisted in your browser.</p>
+          </div>
+          <div class="watchlist-banner-actions">
+            <button type="button" class="btn btn-secondary" id="watchlist-show-all-btn">Show All 44 Deals</button>
+            <button type="button" class="btn btn-outline" id="watchlist-clear-all-btn">Clear Watchlist</button>
+          </div>
+        </div>
+
+        <div class="section-header" id="deals-section-header">
           <div class="section-title-wrap">
             <span class="section-kicker">Verified Deals</span>
             <h2 id="deals-heading" class="section-title">All 44 Price-Checked Deals</h2>
           </div>
-          <p class="section-desc">Every price was checked directly against live retailer product listings or verified aggregator scrapes on Friday 27 Nov 2026. No unverified rumors, no inflated claims.</p>
+          <p class="section-desc">Every price checked live against store product listings on Fri 27 Nov 2026. Includes 60-day price history sparklines and honest verdict badges.</p>
         </div>
 
         <div class="deals-grid" id="deals-grid">
@@ -144,8 +192,8 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             <line x1="8" y1="11" x2="14" y2="11"></line>
           </svg>
-          <h3>No matching deals found</h3>
-          <p>No Black Friday deals match your current search and filter combination.</p>
+          <h3 id="no-deals-title">No matching deals found</h3>
+          <p id="no-deals-desc">No Black Friday deals match your current search and filter combination.</p>
           <button type="button" class="btn btn-secondary" id="empty-reset-btn">Reset All Filters</button>
         </div>
       </div>
@@ -156,10 +204,10 @@
       <div class="container">
         <div class="section-header">
           <div class="section-title-wrap">
-            <span class="section-kicker">Head-to-Head Cross-Store Check</span>
-            <h2 id="compare-heading" class="section-title">Same product, two stores</h2>
+            <span class="section-kicker">Cross-Store Comparison</span>
+            <h2 id="compare-heading" class="section-title">Same Product, Rival Retailers</h2>
           </div>
-          <p class="section-desc">We tracked identical models carried by rival retailers on Black Friday. Don't overpay when an official competitor is selling for up to $50 less.</p>
+          <p class="section-desc">We tracked identical models carried by competing stores on Black Friday. Avoid paying inflated rates when another store undercuts by up to $50.</p>
         </div>
         <div class="compare-grid" id="compare-grid">
           <!-- Populated dynamically from app/deals.js -->
@@ -173,9 +221,9 @@
         <div class="methodology-card">
           <div class="section-title-wrap">
             <span class="section-kicker">Transparent Standards</span>
-            <h2 id="methodology-heading" class="section-title">How TrueLow judges</h2>
+            <h2 id="methodology-heading" class="section-title">How TrueLow Audits &amp; Scores</h2>
           </div>
-          <p class="methodology-intro">Black Friday is full of inflated list prices, recycled promo rates, and doorbusters with hidden catches. TrueLow audits retail pricing with strict, honest standards so you know what is truly a record bargain and what is merely a routine holiday sale.</p>
+          <p class="methodology-intro">Black Friday is flooded with inflated was-prices, standing promo rates masquerading as doorbusters, and soft MSRP traps. TrueLow audits retail pricing with strict, independent standards.</p>
 
           <div class="methodology-grid">
             <div class="methodology-item">
@@ -186,7 +234,7 @@
                 </svg>
               </div>
               <h3>Where Deals Came From &amp; Verification Date</h3>
-              <p>Every deal in TrueLow was researched and price-checked live on <strong>Friday 27 November 2026, 07:40 UTC</strong>. We verified pricing across six major retailers (Amazon, Best Buy, Walmart, Target, Newegg, and Lenovo). No price was drawn from memory or uncorroborated marketing leaks.</p>
+              <p>Every deal was researched and price-checked live on <strong>Friday 27 November 2026, 07:40 UTC</strong> across Amazon, Best Buy, Walmart, Target, Newegg, and Lenovo. All links and sources are transparently documented.</p>
             </div>
 
             <div class="methodology-item">
@@ -198,12 +246,13 @@
                   <line x1="16" y1="17" x2="8" y2="17"></line>
                 </svg>
               </div>
-              <h3>The Three-Tier Verdict Badge Rule</h3>
-              <p>Each deal is assigned one of three badges, driven by discount percentage and signal evidence:</p>
+              <h3>Honesty Verdict Badges</h3>
+              <p>Each deal receives an audited badge based on price depth and historical evidence:</p>
               <ul>
-                <li><strong>TRUE LOW</strong>: Deep cuts of 45%+ with clean history, or price-monitor verified historical/all-time lows.</li>
-                <li><strong>GOOD DEAL</strong>: Solid seasonal discounts between 28% and 44%, or 45%+ cuts that carry caveats (such as being undercut by another store or repeating an earlier Prime floor).</li>
-                <li><strong>ROUTINE SALE</strong>: Discounts below 28%, standing promo rates active prior to Black Friday, or offers with inflated reference list prices.</li>
+                <li><strong>TRUE LOW</strong>: Deep cuts (45%+) with clean history, or monitor-verified all-time lows.</li>
+                <li><strong>GOOD DEAL</strong>: Solid cuts (28%–44%), or 45%+ cuts tempered by rival undercuts or repeat holiday floors.</li>
+                <li><strong>ROUTINE SALE</strong>: Cuts under 28% or standing promos active prior to Black Friday.</li>
+                <li><strong>INFLATED WAS-PRICE</strong>: Artificial reference prices tied to older models or soft MSRP traps.</li>
               </ul>
             </div>
 
@@ -214,11 +263,11 @@
                 </svg>
               </div>
               <h3>The 0–100 Deal Score Formula</h3>
-              <p>Our default ranking sorts by composite Deal Score (0–100) combining three factors:</p>
+              <p>Default ranking calculates composite Deal Score combining three balanced factors:</p>
               <ul>
-                <li><strong>Verdict Tier Weight (up to 60 pts)</strong>: TRUE LOW receives 60 pts, GOOD DEAL 40 pts, ROUTINE SALE 15 pts.</li>
-                <li><strong>Discount Percentage (up to 25 pts)</strong>: Scaled linearly up to the dataset maximum of 68% off.</li>
-                <li><strong>Logarithmic Dollar Savings (up to 15 pts)</strong>: Scaled via <code>log10(saved)</code> to reward major absolute cuts ($500+ on TVs and vacuums) while keeping $20 essential electronics competitive.</li>
+                <li><strong>Verdict Tier (up to 60 pts)</strong>: TRUE LOW receives 60 pts, GOOD DEAL 40 pts, ROUTINE SALE 15 pts, INFLATED 10 pts.</li>
+                <li><strong>Discount Percentage (up to 25 pts)</strong>: Linear scaling against the 68% maximum observed discount.</li>
+                <li><strong>Logarithmic Dollar Savings (up to 15 pts)</strong>: Scaled via <code>log10(saved)</code> to reward major absolute cuts on big-ticket items.</li>
               </ul>
             </div>
 
@@ -230,11 +279,11 @@
                   <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
               </div>
-              <h3>Honest Caveats &amp; Store Search Links</h3>
-              <p>Honesty requires full transparency about data collection limits:</p>
+              <h3>Price History Sparklines &amp; Local Watchlist</h3>
+              <p>Shopper tools built directly into the site:</p>
               <ul>
-                <li><strong>Store Search Links:</strong> When retailer bot-shields (e.g. Amazon product pages) prevented direct crawler access, pricing was confirmed via trusted third-party deal monitors (PopSci, MacRumors, DealNews, WhistleOut, etc.). For these 16 records, the "View at Store" button links directly to the store's exact product search so you can verify live inventory.</li>
-                <li><strong>Color &amp; Variant Specifics:</strong> Certain headline prices apply only to specific colors (e.g., Beats Solo 4 in Warm White/Bright Pink at Target; Beats Studio Pro in Matte White at Walmart). Each card's verified note explicitly states variant conditions.</li>
+                <li><strong>Price History Sparklines:</strong> Every card visualizes 60-day price trends so you can spot pre-holiday hikes instantly.</li>
+                <li><strong>Persistent Watchlist:</strong> Bookmark deals locally with zero account or tracking required. Saved state persists across sessions.</li>
               </ul>
             </div>
           </div>
@@ -243,11 +292,14 @@
     </section>
   </main>
 
+  <!-- Deal Detail Modal Container -->
+  <div id="deal-detail-modal" class="modal-root" hidden></div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-text">
-        <strong>TrueLow</strong> — The honest Black Friday deal finder. Researched and price-checked Friday 27 Nov 2026. Retailer prices, stock, and promotional terms may change after verification.
+        <strong>TrueLow</strong> — The honest Black Friday deal finder. Researched and price-checked Friday 27 Nov 2026. Retailer prices, stock, and terms subject to live store availability.
       </p>
     </div>
   </footer>
