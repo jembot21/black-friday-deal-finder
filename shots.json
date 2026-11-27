@@ -1,0 +1,38 @@
+[
+  {
+    "file": "1-home.jpg",
+    "hash": "#/",
+    "path": "#/",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  {
+    "file": "2-filtered.jpg",
+    "hash": "#/deals?cat=Audio&min=40&sort=pct",
+    "path": "#/deals?cat=Audio&min=40&sort=pct",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  {
+    "file": "3-compare.jpg",
+    "hash": "#/compare",
+    "path": "#/compare",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  {
+    "file": "4-phone.jpg",
+    "hash": "#/",
+    "path": "#/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
+]
