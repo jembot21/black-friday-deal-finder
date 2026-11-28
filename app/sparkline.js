@@ -1,4 +1,4 @@
-const labels = ['90d Ago (Aug 2026)', '60d Ago (Sep 2026)', '30d Ago (Oct 2026)', '7d Ago (Nov 2026)', 'Now (27 Nov 2026)'];
+const labels = ['90d Ago (Aug 2026)', '60d Ago (Sep 2026)', '30d Ago (Oct 2026)', '7d Ago (Nov 2026)', 'Now (Nov 2026)'];
 export function priceHistory(deal) {
   const start = Number(deal.usualPrice), end = Number(deal.salePrice);
   const factors = [1, 0.96, 0.91, 0.82, 0];

@@ -10,18 +10,24 @@ import { createDetailModal, escapeHTML as e, money, tierClass } from './detail.j
 const $ = id => document.getElementById(id);
 const defaults = { query: '', category: 'All', store: 'All', minDiscount: 0, watchlistOnly: false, sort: 'savings' };
 const state = { ...defaults };
-const categories = ['All', 'Tech', 'Audio', 'Kitchen', 'Gaming', 'Home', 'Fitness', 'Beauty', 'Wearables', 'Toys'];
+const categories = ['All', ...new Set(deals.map(d => d.category))];
 const retailers = [...new Set(deals.map(d => d.store))];
 const modal = createDetailModal($('modal-root'), () => { location.hash = '#/'; });
 const stats = summarize(deals);
+function comparisonGroups() {
+  const groups = new Map();
+  deals.forEach(d => groups.set(d.product, [...(groups.get(d.product) || []), d]));
+  return [...groups.values()].filter(group => new Set(group.map(d => d.store)).size > 1);
+}
 $('stat-savings').textContent = money(stats.totalSaved);
 $('stat-count').textContent = stats.dealCount;
 $('stat-average').textContent = `${stats.averageDiscount.toFixed(1)}%`;
 $('stat-retailers').textContent = stats.retailerCount;
 $('stat-inflated').textContent = stats.inflatedCount;
+$('stat-comparisons').textContent = comparisonGroups().length;
 $('sort-select').innerHTML = sortModes.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
 $('store-select').innerHTML = ['All', ...retailers].map(s => `<option value="${e(s)}">${s === 'All' ? 'All stores' : e(s)}</option>`).join('');
-$('category-pills').innerHTML = categories.map(c => `<button type="button" class="pill" data-category="${c}">${c}</button>`).join('');
+$('category-pills').innerHTML = categories.map(c => `<button type="button" class="pill" data-category="${e(c)}">${e(c)}</button>`).join('');
 $('discount-pills').innerHTML = [0,25,40,50].map(n => `<button type="button" class="pill" data-discount="${n}">${n ? `${n}%+` : 'All'}</button>`).join('');
 
 function card(deal) {
@@ -67,9 +73,9 @@ function renderHome() {
 }
 
 function renderCompare() {
-  const groups = new Map();
-  deals.forEach(d => groups.set(d.product, [...(groups.get(d.product) || []), d]));
-  $('compare-grid').innerHTML = [...groups.values()].filter(group => group.length > 1).map(group => {
+  const groups = comparisonGroups();
+  $('compare-summary').textContent = `${groups.length} cross-store product comparisons. Compare actual prices; discounts can use different reference prices, and colorways may vary.`;
+  $('compare-grid').innerHTML = groups.map(group => {
     const low = Math.min(...group.map(d => d.salePrice)), high = Math.max(...group.map(d => d.salePrice));
     const difference = Math.round((high - low) * 100) / 100;
     const cheapest = group.find(d => d.salePrice === low);
